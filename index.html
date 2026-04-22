@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropFlow | Support Leader Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Authentication Section -->
+    <div id="auth-section" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>PropFlow</span>
+                </div>
+                <h2 id="auth-title">Welcome Back</h2>
+                <p id="auth-subtitle">Support Team Leader Portal</p>
+            </div>
+
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Work Email</label>
+                    <div class="input-icon">
+                        <i class="far fa-envelope"></i>
+                        <input type="email" id="email" placeholder="name@firm.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+                <div class="auth-footer">
+                    <span>Don't have an account?</span>
+                    <a href="#" id="toggle-auth">Create Account</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Section (Hidden by default) -->
+    <div id="dashboard-section" class="dashboard-wrapper hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>PropFlow</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="overview-section"><i class="fas fa-th-large"></i> Overview</a>
+                <a href="#" class="nav-item" data-section="tickets-section"><i class="fas fa-ticket-alt"></i> Tickets</a>
+                <a href="#" class="nav-item" data-section="risk-section"><i class="fas fa-exclamation-triangle"></i> Risk Alerts</a>
+                <a href="#" class="nav-item"><i class="fas fa-users"></i> Team</a>
+                <a href="#" class="nav-item"><i class="fas fa-file-invoice-dollar"></i> Payouts</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search accounts or tickets...">
+                </div>
+                <div class="user-profile">
+                    <div class="notifications">
+                        <i class="far fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Team Leader</span>
+                        <span class="user-role">Support Operations</span>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Support+Leader&background=10b981&color=fff" alt="Avatar" class="avatar">
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- Overview Content -->
+                <div id="overview-section" class="dashboard-content">
+                    <div class="welcome-banner">
+                        <h1>Support Overview</h1>
+                        <p>Wednesday, April 22, 2026</p>
+                    </div>
+
+                    <!-- KPI Grid -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon blue"><i class="fas fa-ticket-alt"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Active Tickets</span>
+                                <span class="kpi-value">42</span>
+                            </div>
+                            <div class="kpi-trend up"><i class="fas fa-arrow-up"></i> 12%</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon green"><i class="fas fa-clock"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Avg. Response</span>
+                                <span class="kpi-value">14m</span>
+                            </div>
+                            <div class="kpi-trend down"><i class="fas fa-arrow-down"></i> 5%</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon yellow"><i class="fas fa-hand-holding-usd"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Pending Payouts</span>
+                                <span class="kpi-value">18</span>
+                            </div>
+                            <div class="kpi-trend">Fixed</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon red"><i class="fas fa-user-shield"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Risk Flagged</span>
+                                <span class="kpi-value">7</span>
+                            </div>
+                            <div class="kpi-trend up"><i class="fas fa-arrow-up"></i> 2</div>
+                        </div>
+                    </div>
+
+                    <!-- Main Grid -->
+                    <div class="dashboard-grid">
+                        <div class="grid-left">
+                            <!-- Chart Card -->
+                            <section class="card mb-4" style="margin-bottom: 1.5rem;">
+                                <div class="card-header">
+                                    <h3>Weekly Ticket Volume</h3>
+                                </div>
+                                <div style="height: 250px;">
+                                    <canvas id="ticketChart"></canvas>
+                                </div>
+                            </section>
+
+                            <!-- Ticket Queue -->
+                            <section class="card ticket-queue">
+                                <div class="card-header">
+                                    <h3>Priority Ticket Queue</h3>
+                                    <button class="btn-text">View All</button>
+                                </div>
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Trader</th>
+                                            <th>Subject</th>
+                                            <th>Status</th>
+                                            <th>Priority</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ticket-body">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </section>
+                        </div>
+
+                        <div class="grid-right">
+                            <!-- Risk Monitor -->
+                            <section class="card risk-monitor">
+                                <div class="card-header">
+                                    <h3>Critical Risk Alerts</h3>
+                                </div>
+                                <div class="risk-list" id="risk-list">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tickets Content -->
+                <div id="tickets-section" class="dashboard-content hidden">
+                    <div class="welcome-banner">
+                        <h1>Manage Tickets</h1>
+                        <p>Complete list of all active support requests.</p>
+                    </div>
+                    <div class="card">
+                        <p>Ticket management module loaded.</p>
+                    </div>
+                </div>
+
+                <!-- Risk Content -->
+                <div id="risk-section" class="dashboard-content hidden">
+                    <div class="welcome-banner">
+                        <h1>Risk Alerts</h1>
+                        <p>Detailed analysis of account violations.</p>
+                    </div>
+                    <div class="card">
+                        <p>Risk monitoring module active.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="trader-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Trader Details</h3>
+                <button id="close-modal-x" class="close-btn">&times;</button>
+            </div>
+            <div id="modal-content" class="modal-body">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button id="close-modal-btn" class="btn-secondary">Close</button>
+                <button class="btn-primary">Resolve Ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
